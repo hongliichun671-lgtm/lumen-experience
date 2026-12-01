@@ -37,7 +37,7 @@ LUMEN is a scroll-driven journey through five scenes:
 - Audio toggle button
 
 ### Language
-- **English** and **Khmer (ភាសាខ្មែរ)** support
+- **English** and **Khmer (ខ្មែរ)** support
 - Language toggle in navigation
 - Persists language preference via localStorage
 - Khmer font support (Noto Sans Khmer)
@@ -60,23 +60,70 @@ LUMEN is a scroll-driven journey through five scenes:
 - Offline support via service worker
 - Install prompt on desktop
 
-## Tech
+### ✨ v2.0 Advanced Features
 
+#### 🧘 Zen Mode (Z)
+- Minimalist meditation mode that dims all UI elements
+- Slows down particle animation for a calming effect
+- Plays a gentle chime (C-E-G chord)
+- Toggle with `Z` key or the ☯ button
+
+#### 📷 Photo Mode (P)
+- Capture a screenshot of the current view
+- Flash effect on capture
+- LUMEN watermark with date
+- Uses html2canvas for full-page capture, falls back to WebGL canvas
+- Toggle with `P` key or the 📷 button
+
+#### 🔗 Share Journey (S)
+- Share your progress and achievements
+- Uses Web Share API on mobile, clipboard on desktop
+- Shows scene progress percentage and achievement count
+- Toggle with `S` key or the 🔗 button
+
+#### ⛶ Fullscreen Mode (F)
+- Toggle fullscreen for an immersive experience
+- Toggle with `F` key or the ⛶ button
+
+#### 🎵 Ambient Soundscapes
+- 4 unique ambient soundscapes generated with Web Audio API:
+  - 🌌 **Cosmic** — Deep space drone with slow modulation
+  - 🌊 **Ocean** — Low frequency waves with gentle LFO
+  - 🌲 **Forest** — Mid-range nature-inspired tones
+  - 💎 **Crystal** — High frequency shimmering harmonics
+- Each soundscape uses layered oscillators with LFO modulation
+- Stop button to end the soundscape
+
+#### ✨ Scene Transition Effects
+- Light burst effect when transitioning between scenes
+- Subtle haptic feedback on mobile (navigator.vibrate)
+- Smooth 600ms animation
+
+### Tech
 - Vanilla HTML/CSS/JS
 - **Three.js** for 3D WebGL particles
+- **html2canvas** for Photo Mode
 - Canvas 2D for particles (spatial grid optimization)
 - Web Audio API for sound
 - Intersection Observer for scroll animations
 - Web Speech API for speech-to-text (EN/KM)
 
-## Performance Optimizations
-
+### Performance Optimizations
 - Spatial grid for O(n) particle connection detection (was O(n²))
 - Adaptive particle count on mobile devices (1200 vs 2500 on desktop)
 - Organic wave motion computed with delta-time normalization
 - Debounced window resize
 - Reduced particle count on mobile devices
 - Passive scroll event listeners
+
+### Keyboard Shortcuts
+| Key | Action |
+|-----|--------|
+| `Z` | Toggle Zen Mode |
+| `P` | Capture Photo |
+| `S` | Share Journey |
+| `F` | Toggle Fullscreen |
+| `↑ ↑ ↓ ↓ ← → ← → B A` | Konami Code Easter Egg |
 
 ## Deployment
 
