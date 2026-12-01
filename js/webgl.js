@@ -7,9 +7,27 @@
 (function() {
     'use strict';
 
+    // Guard: if Three.js failed to load from CDN, bail out gracefully
+    if (typeof THREE === 'undefined') {
+        console.warn('Three.js not loaded — WebGL scene disabled');
+        return;
+    }
+
     const canvas = document.getElementById('webglCanvas');
     if (!canvas) {
         console.error('WebGL canvas not found');
+        return;
+    }
+
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true
+        });
+    } catch (e) {
+        console.warn('WebGL not supported on this device:', e);
         return;
     }
 
@@ -19,11 +37,6 @@
     const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
     camera.position.z = 5;
 
-    const renderer = new THREE.WebGLRenderer({
-        canvas: canvas,
-        antialias: true,
-        alpha: true
-    });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -115,6 +128,9 @@
     const originalPositions = new Float32Array(posArray);
     const clock = new THREE.Clock();
 
+    // Reusable temp color to avoid GC churn
+    const tempColor = new THREE.Color();
+
     function animate() {
         requestAnimationFrame(animate);
         const elapsedTime = clock.getElapsedTime();
@@ -130,8 +146,11 @@
         // Dynamic scene color grading
         const { bg, accent } = getSceneColors(scrollProgress);
         scene.background.copy(bg);
-        particlesMaterial.color = accent;
-        pointLight.color = accent;
+        // FIX: PointsMaterial with vertexColors — tint via material.color
+        // (valid: material.color multiplies with vertex colors)
+        tempColor.copy(accent);
+        particlesMaterial.color.copy(tempColor);
+        pointLight.color.copy(tempColor);
 
         // Organic wave motion across all particles
         const positions = particlesGeometry.attributes.position.array;
@@ -151,6 +170,9 @@
     }
 
     animate();
+
+    // Mark canvas as loaded (CSS fades it in)
+    canvas.classList.add('loaded');
 
     // Scroll listener
     window.addEventListener('scroll', () => {
