@@ -1,0 +1,311 @@
+/* ============================================
+   LUMEN v2.0 — Advanced Features Styles
+   ============================================ */
+
+/* ============================================
+   V2 BUTTONS (Floating Action Bar)
+   ============================================ */
+.zen-mode-btn,
+.photo-mode-btn,
+.share-journey-btn,
+.fullscreen-btn {
+  position: fixed;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(5,5,8,0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: rgba(255,255,255,0.7);
+  cursor: pointer;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.zen-mode-btn { bottom: 24px; }
+.photo-mode-btn { bottom: 84px; }
+.share-journey-btn { bottom: 144px; }
+.fullscreen-btn { bottom: 204px; }
+
+.zen-mode-btn:hover,
+.photo-mode-btn:hover,
+.share-journey-btn:hover,
+.fullscreen-btn:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+.zen-mode-btn.active,
+.photo-mode-btn.active,
+.share-journey-btn.active,
+.fullscreen-btn.active {
+  background: rgba(136,221,255,0.2);
+  border-color: rgba(136,221,255,0.5);
+  color: #88ddff;
+  box-shadow: 0 0 20px rgba(136,221,255,0.3);
+}
+
+/* ============================================
+   ZEN MODE
+   ============================================ */
+.zen-mode .nav,
+.zen-mode .journey-tracker,
+.zen-mode .zen-hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.8s ease;
+}
+
+.zen-mode .scene-content {
+  opacity: 0.3;
+  transition: opacity 0.8s ease;
+}
+
+.zen-mode .zen-dimmed {
+  opacity: 0.15 !important;
+}
+
+.zen-mode .zen-mode-btn {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.4);
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
+
+/* ============================================
+   PHOTO MODE FLASH
+   ============================================ */
+.photo-flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 99999;
+  pointer-events: none;
+  animation: photoFlash 0.4s ease-out forwards;
+}
+
+@keyframes photoFlash {
+  0% { opacity: 0.8; }
+  100% { opacity: 0; }
+}
+
+/* ============================================
+   SOUNDSCAPE PANEL
+   ============================================ */
+.soundscape-panel {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  background: rgba(5,5,8,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+  max-width: 180px;
+}
+
+.soundscape-title {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 4px;
+}
+
+.soundscape-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.soundscape-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+.soundscape-btn.active {
+  background: rgba(136,221,255,0.15);
+  border-color: rgba(136,221,255,0.3);
+  color: #88ddff;
+}
+
+.soundscape-btn.stop-btn {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+.sc-icon { font-size: 1rem; }
+.sc-name { font-weight: 500; }
+
+/* ============================================
+   SCENE TRANSITION BURST
+   ============================================ */
+.scene-transition-burst {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.6s ease;
+}
+
+.scene-transition-burst.active {
+  opacity: 1;
+  transform: translateX(-50%) scale(2);
+}
+
+.scene-transition-burst.fade {
+  opacity: 0;
+  transform: translateX(-50%) scale(3);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ============================================
+   V2 TOAST NOTIFICATIONS
+   ============================================ */
+.v2-toast {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  z-index: 99999;
+  background: rgba(5,5,8,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 300px;
+}
+
+.v2-toast.show {
+  transform: translateX(0);
+}
+
+.v2-toast.hide {
+  transform: translateX(120%);
+}
+
+.v2-toast-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.v2-toast-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.v2-toast-text strong {
+  font-size: 0.9rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.v2-toast-text span {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .zen-mode-btn,
+  .photo-mode-btn,
+  .share-journey-btn,
+  .fullscreen-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+    right: 16px;
+  }
+
+  .zen-mode-btn { bottom: 16px; }
+  .photo-mode-btn { bottom: 68px; }
+  .share-journey-btn { bottom: 120px; }
+  .fullscreen-btn { bottom: 172px; }
+
+  .soundscape-panel {
+    left: 16px;
+    bottom: 16px;
+    max-width: 150px;
+    padding: 10px;
+  }
+
+  .v2-toast {
+    right: 16px;
+    left: 16px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-flash {
+    animation: none;
+    opacity: 0;
+  }
+
+  .scene-transition-burst {
+    display: none;
+  }
+
+  .v2-toast {
+    transition: opacity 0.3s ease;
+    transform: none;
+    opacity: 0;
+  }
+
+  .v2-toast.show {
+    opacity: 1;
+  }
+
+  .v2-toast.hide {
+    opacity: 0;
+  }
+}
